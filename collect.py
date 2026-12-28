@@ -29,7 +29,7 @@ from zoneinfo import ZoneInfo
 FEED = "https://regieessencequebec.ca/stations.geojson.gz"
 DATA = Path(__file__).parent / "data"
 QUEBEC = ZoneInfo("America/Toronto")
-KEEP_DAYS = 31
+KEEP_DAYS = 365
 FUELS = {"Régulier": "regular", "Super": "premium", "Diesel": "diesel"}
 
 # There are about 2,500. Far fewer means that the feed is broken.
@@ -146,18 +146,27 @@ def save(folder, read_at, stations):
         return False
     write_day(path, day)
 
+    index = folder / "index.json"
+    # Only today's count changes, so the other files don't have to be opened.
+    known = json.loads(index.read_text(encoding="utf-8"))["days"] if index.exists() else {}
+    known[path.stem] = len(day["times"])
+
     oldest = f"{local - timedelta(days=KEEP_DAYS - 1):%Y-%m-%d}"
     counts = {}
     for file in sorted(folder.glob("????-??-??.json")):
         if file.stem < oldest:
             file.unlink()
         else:
-            counts[file.stem] = len(json.loads(file.read_text(encoding="utf-8"))["times"])
-    (folder / "index.json").write_text(
+            counts[file.stem] = known.get(file.stem) or count_readings(file)
+    index.write_text(
         json.dumps({"updatedAt": int(read_at.timestamp()), "days": counts}, indent=1) + "\n",
         encoding="utf-8",
     )
     return True
+
+
+def count_readings(path):
+    return len(json.loads(path.read_text(encoding="utf-8"))["times"])
 
 
 def last_saved(folder):

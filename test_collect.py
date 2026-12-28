@@ -56,16 +56,24 @@ class CollectTest(unittest.TestCase):
         self.assertEqual(len(self.day()["times"]), 2)
 
     def test_days_follow_quebec_time_and_old_ones_go(self):
-        for days in range(40):
+        for days in range(400):
             self.save(timedelta(days=days), {"a|1": {"regular": 1549}})
         index = json.loads((self.folder / "index.json").read_text())
-        self.assertEqual(len(index["days"]), 31)
-        self.assertEqual(max(index["days"]), "2027-02-05")
-        self.assertEqual(len(list(self.folder.glob("20*.json"))), 31)
+        self.assertEqual(len(index["days"]), 365)
+        self.assertEqual(max(index["days"]), "2028-01-31")
+        self.assertEqual(len(list(self.folder.glob("20*.json"))), 365)
         # 9 p.m. in Quebec is already the next day in UTC.
-        late = datetime(2027, 2, 7, 2, 0, tzinfo=timezone.utc)
+        late = datetime(2028, 2, 2, 2, 0, tzinfo=timezone.utc)
         collect.save(self.folder, late, {"a|1": {"regular": 1549}})
-        self.assertEqual(self.day("2027-02-06")["times"], [int(late.timestamp())])
+        self.assertEqual(self.day("2028-02-01")["times"], [int(late.timestamp())])
+
+    def test_the_index_can_be_rebuilt(self):
+        self.save(timedelta(), {"a|1": {"regular": 1549}})
+        self.save(timedelta(hours=1), {"a|1": {"regular": 1549}})
+        (self.folder / "index.json").unlink()
+        self.save(timedelta(days=1), {"a|1": {"regular": 1549}})
+        index = json.loads((self.folder / "index.json").read_text())
+        self.assertEqual(index["days"], {"2026-12-28": 2, "2026-12-29": 1})
 
     def test_reads_the_feed(self):
         feature = {

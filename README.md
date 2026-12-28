@@ -1,7 +1,7 @@
 # Quebec gas prices, every hour
 
 The price of regular, premium and diesel at every gas station in Quebec, saved
-once an hour and kept for a month.
+once an hour and kept for a year.
 
 A [GitHub Actions job](.github/workflows/collect.yml) reads the public feed of
 [Régie Essence Québec](https://regieessencequebec.ca), adds the prices to
