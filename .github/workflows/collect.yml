@@ -1,0 +1,62 @@
+name: Collect prices
+
+on:
+  schedule:
+    # Several tries an hour: GitHub can start these late or skip some. Only the
+    # first one of each hour saves anything. Minute 0 is the busiest, so it's
+    # avoided.
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+# Two jobs at once could overwrite each other's prices.
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Test
+        if: github.event_name == 'push'
+        run: python3 -m unittest
+
+      - name: Read the prices
+        run: python3 collect.py
+
+      - name: Save them in the repository
+        id: save
+        run: |
+          git add --all data
+          if git diff --cached --quiet; then
+            echo "Nothing new"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --quiet --message "Prices at $(TZ=America/Toronto date '+%Y-%m-%d %H:%M')"
+            git push
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # A push also publishes, so that the site can be repaired by hand.
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.save.outputs.new == 'true' || github.event_name != 'schedule'
+        with:
+          path: data
+
+      - uses: actions/deploy-pages@v5
+        id: deploy
+        if: steps.save.outputs.new == 'true' || github.event_name != 'schedule'
