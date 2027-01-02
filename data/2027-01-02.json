@@ -1,4 +1,4 @@
-{"day":"2027-01-02","times":[1798866300,1798869900,1798873500,1798877100,1798880700],"stations":{
+{"day":"2027-01-02","times":[1798866300,1798869900,1798873500,1798877100,1798880700,1798884300],"stations":{
 ", Akulivik|J0M 1V0":{"diesel":[[0,3310]],"premium":[[0,2780]]},
 ", Aupaluk|J0M 1X0":{"diesel":[[0,3310]],"premium":[[0,2780]]},
 ", Inukjuak|J0M 1M0":{"diesel":[[0,3310]],"premium":[[0,2780]]},
@@ -1246,7 +1246,7 @@
 "310 boul. Lanaudière, Sainte-Anne-de-la-Pérade|G0X 2J0":{"diesel":[[0,2179]],"premium":[[0,1689]],"regular":[[0,1429]]},
 "310 boul. Roland-Therrien, Longueuil|J4H 3V9":{"diesel":[[0,2219]],"premium":[[0,1659],[1,1909]],"regular":[[0,1389],[1,1639]]},
 "3100 boul. Moise-Vincent, Longueuil|J3Z 0C4":{"diesel":[[0,2189]],"premium":[[0,1619],[1,1899]],"regular":[[0,1359],[1,1639]]},
-"3100 ch. Chemin de la Rivière-Cachée, Boisbriand|J7H 1H9":{"diesel":[[0,2189]],"premium":[[0,1689]],"regular":[[0,1419]]},
+"3100 ch. Chemin de la Rivière-Cachée, Boisbriand|J7H 1H9":{"diesel":[[0,2189]],"premium":[[0,1689],[5,1909]],"regular":[[0,1419],[5,1639]]},
 "3100 ch. Sainte-Marie, Mascouche|J7K 1P4":{"diesel":[[0,2179]],"premium":[[0,1759],[1,1899]],"regular":[[0,1499],[1,1639]]},
 "3100 rue Wellington, Montréal|H4G 1T1":{"diesel":[[0,2169]],"premium":[[0,1699]],"regular":[[0,1429]]},
 "311 rue Principale, Sainte-Perpétue-de-L'Islet|G0R 3Z0":{"premium":[[0,1709]],"regular":[[0,1449]]},
@@ -1532,7 +1532,7 @@
 "404 rue Principale, Saint-Léon-de-Standon|G0R 4L0":{"diesel":[[0,2179]],"premium":[[0,1689]],"regular":[[0,1439]]},
 "405 De Carillon , Saint-Jean-sur-Richelieu|J3B 4C1":{"diesel":[[0,2499]],"premium":[[0,1799]],"regular":[[0,1429]]},
 "405 boul. Saint-Joseph, Drummondville|J2C 2B3":{"diesel":[[0,2159]],"premium":[[0,1613]],"regular":[[0,1363]]},
-"4055 boul. Industriel, Laval|H7L 4S3":{"diesel":[[0,2179]],"premium":[[0,1679]],"regular":[[0,1399]]},
+"4055 boul. Industriel, Laval|H7L 4S3":{"diesel":[[0,2179]],"premium":[[0,1679],[5,1919]],"regular":[[0,1399],[5,1639]]},
 "406 boul. Cartier ouest, Laval|H7N 2K9":{"diesel":[[0,2219]],"premium":[[0,1629],[1,1909]],"regular":[[0,1359],[1,1639]]},
 "4085 rue Bélanger, Montréal|H1X 3B9":{"premium":[[0,1779],[1,1909]],"regular":[[0,1509],[1,1639]]},
 "4090 boul. des Sources, Dollard-des-Ormeaux|H9B 2C8":{"diesel":[[0,2219]],"premium":[[0,1599],[1,1909]],"regular":[[0,1329],[1,1639]]},
