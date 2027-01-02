@@ -1,4 +1,4 @@
-{"day":"2027-01-02","times":[1798866300,1798869900],"stations":{
+{"day":"2027-01-02","times":[1798866300,1798869900,1798873500],"stations":{
 ", Akulivik|J0M 1V0":{"diesel":[[0,3310]],"premium":[[0,2780]]},
 ", Aupaluk|J0M 1X0":{"diesel":[[0,3310]],"premium":[[0,2780]]},
 ", Inukjuak|J0M 1M0":{"diesel":[[0,3310]],"premium":[[0,2780]]},
@@ -675,7 +675,7 @@
 "1812 av. 3, Val-d'Or|J9P 7A9":{"diesel":[[0,2229]],"premium":[[0,1754]],"regular":[[0,1504]]},
 "1818 rue Principale, Pohénégamook|G0L 1J0":{"diesel":[[0,2289]],"premium":[[0,1737]],"regular":[[0,1487]]},
 "182 boul. Damase-Potvin, Baie-Comeau|G4Z 2R8":{"diesel":[[0,2219]],"premium":[[0,1854]],"regular":[[0,1574]]},
-"182 boul. Saint-Joseph, Châteauguay|J6K 3V9":{"premium":[[0,1809],[1,1799]],"regular":[[0,1539],[1,1529]]},
+"182 boul. Saint-Joseph, Châteauguay|J6K 3V9":{"premium":[[0,1809],[1,1799],[2,1909]],"regular":[[0,1539],[1,1529],[2,1639]]},
 "182 rang Du Moulin-Rouge, Saint-Léonard-d'Aston|J0C 1M0":{"diesel":[[0,2159]],"premium":[[0,1579]],"regular":[[0,1319]]},
 "182 rue Brassard, SAINT-MICHEL-DES-SAINTS|J0K 3B0":{"premium":[[0,1769]],"regular":[[0,1494]]},
 "1821 rue Sainte-Famille, Saguenay|G7X 4Z1":{"diesel":[[0,2149]],"premium":[[0,1609]],"regular":[[0,1349]]},
@@ -2404,7 +2404,7 @@
 "915 rue Ontario est, Montréal|H2L 1P6":{"diesel":[[0,2219]],"premium":[[0,1809],[1,1909]],"regular":[[0,1539],[1,1639]]},
 "915 rue Provost, Montréal|H8S 1N1":{"premium":[[0,1809],[1,1909]],"regular":[[0,1539],[1,1639]]},
 "9151 rue Airlie, MONTRÉAL|H8R 2A7":{"diesel":[[0,2179]],"premium":[[0,1909]],"regular":[[0,1639]]},
-"9155 rue Viau, Montréal|H1R 2V7":{"premium":[[0,1779]],"regular":[[0,1509]]},
+"9155 rue Viau, Montréal|H1R 2V7":{"premium":[[0,1779],[2,1909]],"regular":[[0,1509],[2,1639]]},
 "9190 boul. Saint-Canut, Mirabel|J7N 1P3":{"diesel":[[0,2179]],"premium":[[0,1599]],"regular":[[0,1359]]},
 "92 ch. de Montpellier, RIPON|J0V 1V0":{"diesel":[[0,2179]],"premium":[[0,1669]],"regular":[[0,1399]]},
 "92 rue Saint-Jacques sud, Coaticook|J1A 2N8":{"diesel":[[0,2159]],"premium":[[0,1699]],"regular":[[0,1449]]},
