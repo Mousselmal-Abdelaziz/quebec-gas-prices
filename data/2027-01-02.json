@@ -1,4 +1,4 @@
-{"day":"2027-01-02","times":[1798866300,1798869900,1798873500],"stations":{
+{"day":"2027-01-02","times":[1798866300,1798869900,1798873500,1798877100],"stations":{
 ", Akulivik|J0M 1V0":{"diesel":[[0,3310]],"premium":[[0,2780]]},
 ", Aupaluk|J0M 1X0":{"diesel":[[0,3310]],"premium":[[0,2780]]},
 ", Inukjuak|J0M 1M0":{"diesel":[[0,3310]],"premium":[[0,2780]]},
@@ -122,7 +122,7 @@
 "1045 rue Hains, Drummondville|J2C 5L3":{"diesel":[[0,2219]],"premium":[[0,1639]],"regular":[[0,1365]]},
 "1049 boul. Sainte-Anne, Rimouski|G5M 1P4":{"diesel":[[0,2159]],"premium":[[0,1739]],"regular":[[0,1474]]},
 "1049 boul. des Seigneurs, Terrebonne|J6W 1V2":{"diesel":[[0,2179]],"premium":[[0,1919]],"regular":[[0,1639]]},
-"1049 rue Saint-Jean-Baptiste, Beloeil|J3G 6R6":{"premium":[[0,1749]],"regular":[[0,1479]]},
+"1049 rue Saint-Jean-Baptiste, Beloeil|J3G 6R6":{"premium":[[0,1749],[3,1909]],"regular":[[0,1479],[3,1639]]},
 "105 boul. Brien, Repentigny|J6A 8J3":{"premium":[[0,1759]],"regular":[[0,1499]]},
 "105 ch. Pleasant Valley sud, Saint-Bernard-de-Lacolle|J0J 1V0":{"diesel":[[0,2059]],"premium":[[0,1569]],"regular":[[0,1299]]},
 "105 route 139, SAINT-ALPHONSE-DE-GRANBY|J0E 2A0":{"diesel":[[0,2099]],"premium":[[0,1689]],"regular":[[0,1419]]},
@@ -1869,7 +1869,7 @@
 "55 montée de la Rivière-du-Sud, Montmagny|G5V 2P1":{"premium":[[0,1739]],"regular":[[0,1479]]},
 "55 route Campagna, SAINT-HENRI|G0R 3E0":{"diesel":[[0,2369]],"premium":[[0,1679]],"regular":[[0,1409]]},
 "55 rue de la Gabelle, VARENNES|J3X 2A2":{"premium":[[0,1579]],"regular":[[0,1309]]},
-"550 Arthur-Sauvé , Saint-Eustache|J7R 5A8":{"diesel":[[0,2249]],"premium":[[0,1689]],"regular":[[0,1419]]},
+"550 Arthur-Sauvé , Saint-Eustache|J7R 5A8":{"diesel":[[0,2249]],"premium":[[0,1689],[3,1909]],"regular":[[0,1419],[3,1639]]},
 "550 Montrose Dr, BEACONSFIELD|H9W 1H9":{"premium":[[0,1909]],"regular":[[0,1639]]},
 "550 av. de St-Georges, Shawinigan|G9T 5K4":{"diesel":[[0,2219]],"premium":[[0,1619]],"regular":[[0,1359]]},
 "550 rue Laviolette, Trois-Rivières|G9A 1V5":{"premium":[[0,1669]],"regular":[[0,1379]]},
