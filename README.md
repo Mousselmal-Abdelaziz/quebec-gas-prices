@@ -49,3 +49,8 @@ which also publishes [daily 7 a.m. prices](https://www.donneesquebec.ca/recherch
 under [CC BY 4.0](https://www.donneesquebec.ca/licence/#cc-by). They were
 rearranged into hourly files here. This project isn't affiliated with the Régie,
 and prices can be wrong or late: the price at the pump is the one that counts.
+
+## License
+
+The code is under the [MIT license](LICENSE). The prices come from the Régie de
+l'énergie du Québec and aren't covered by it.
