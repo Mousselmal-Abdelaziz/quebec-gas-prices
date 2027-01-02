@@ -1,4 +1,4 @@
-{"day":"2027-01-02","times":[1798866300,1798869900,1798873500,1798877100],"stations":{
+{"day":"2027-01-02","times":[1798866300,1798869900,1798873500,1798877100,1798880700],"stations":{
 ", Akulivik|J0M 1V0":{"diesel":[[0,3310]],"premium":[[0,2780]]},
 ", Aupaluk|J0M 1X0":{"diesel":[[0,3310]],"premium":[[0,2780]]},
 ", Inukjuak|J0M 1M0":{"diesel":[[0,3310]],"premium":[[0,2780]]},
@@ -2094,7 +2094,7 @@
 "670 rue Principale, ROXTON POND|J0L 1Z0":{"diesel":[[0,2179]],"premium":[[0,1719]],"regular":[[0,1449]]},
 "6700 boul. Laurier, Terrebonne|J7M 1H1":{"diesel":[[0,2119]],"premium":[[0,1549]],"regular":[[0,1309]]},
 "6700 boul. des Chenaux, Trois-Rivières|G9C 0K6":{"diesel":[[0,2279]],"premium":[[0,1619]],"regular":[[0,1359]]},
-"6705 Chevrier , Brossard|J4Z 3T9":{"diesel":[[0,2299]],"premium":[[0,1749]],"regular":[[0,1449]]},
+"6705 Chevrier , Brossard|J4Z 3T9":{"diesel":[[0,2299]],"premium":[[0,1749],[4,1939]],"regular":[[0,1449],[4,1639]]},
 "6705 Saint-Denis , Montréal|H2S 2S3":{"premium":[[0,1909]],"regular":[[0,1639]]},
 "671 rue Ellice, Beauharnois|J6N 1X8":{"diesel":[[0,2179]],"premium":[[0,1679]],"regular":[[0,1439]]},
 "675 av. Godefroy, Bécancour|G9H 1S4":{"diesel":[[0,2179]],"premium":[[0,1609]],"regular":[[0,1359]]},
