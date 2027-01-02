@@ -2,9 +2,9 @@ name: Collect prices
 
 on:
   schedule:
-    # Several tries an hour: GitHub can start these late or skip some. Only the
-    # first one of each hour saves anything. Minute 0 is the busiest, so it's
-    # avoided.
+    # Only a backup: GitHub skips most of these. A timer outside GitHub starts
+    # the job three times an hour with workflow_dispatch. Only the first run of
+    # each hour saves anything.
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
   push:
@@ -28,7 +28,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      # The newest prices, even if this run waited for another one to finish.
       - uses: actions/checkout@v7
+        with:
+          ref: main
 
       - name: Test
         if: github.event_name == 'push'
@@ -38,7 +41,6 @@ jobs:
         run: python3 collect.py
 
       - name: Save them in the repository
-        id: save
         run: |
           git add --all data
           if git diff --cached --quiet; then
@@ -48,15 +50,27 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit --quiet --message "Prices at $(TZ=America/Toronto date '+%Y-%m-%d %H:%M')"
             git push
-            echo "new=true" >> "$GITHUB_OUTPUT"
           fi
+
+      # Publishing can fail on GitHub's side, so it's only done when needed. If it
+      # does fail, the next run sees the old copy and tries again.
+      - name: Compare with the published prices
+        id: published
+        run: |
+          if curl --fail --silent --show-error --max-time 30 "$INDEX_URL?run=$GITHUB_RUN_ID" | cmp --silent - data/index.json; then
+            echo "Already up to date"
+          else
+            echo "outdated=true" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          INDEX_URL: https://mousselmal-abdelaziz.github.io/quebec-gas-prices/index.json
 
       # A push also publishes, so that the site can be repaired by hand.
       - uses: actions/upload-pages-artifact@v5
-        if: steps.save.outputs.new == 'true' || github.event_name != 'schedule'
+        if: steps.published.outputs.outdated == 'true' || github.event_name == 'push'
         with:
           path: data
 
       - uses: actions/deploy-pages@v5
         id: deploy
-        if: steps.save.outputs.new == 'true' || github.event_name != 'schedule'
+        if: steps.published.outputs.outdated == 'true' || github.event_name == 'push'

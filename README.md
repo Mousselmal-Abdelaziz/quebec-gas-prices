@@ -8,8 +8,8 @@ A [GitHub Actions job](.github/workflows/collect.yml) reads the public feed of
 today's file in [`data/`](data), and publishes the folder with GitHub Pages.
 There is no server and nothing to pay for.
 
-GitHub doesn't guarantee when scheduled jobs start, so the job tries four times
-an hour. An hour can still be missing now and then.
+GitHub skips many scheduled jobs, so a timer outside GitHub starts this one three
+times an hour. An hour can still be missing now and then.
 
 ## Using the data
 
